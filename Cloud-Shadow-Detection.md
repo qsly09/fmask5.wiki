@@ -33,5 +33,7 @@ Figure 5: Sampling number of matching cloud shadows. The optimal threshold is 80
 ## CSC Topographic Correction
 Integrated topographic correction to adjust cloud shadow detection in areas with varying elevation.
 
+## Dilation Size for Cloud Shadow
+
 ## Other
 TBD
