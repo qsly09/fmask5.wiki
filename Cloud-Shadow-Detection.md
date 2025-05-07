@@ -27,10 +27,12 @@ Penalty weights were added for pixels not confidently identified as potential sh
 ![Figure 4](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_penalty.svg?raw=true)
 Figure 4: Penalty weight for uncertain potential shadow pixels. The optimal threshold is 0.9 for both Landsat and Sentinel-2.
 
-## Downsampling cloud to match shadows
+## Downsampling Cloud to Match Shadows
+To speed up the cloud-shadow matching process, Fmask 5 uses a downsampling method that selects a fixed number of cloud pixels instead of using all of them. This helps reduce computation while keeping good accuracy.
+
+We found that using 80,000 randomly selected cloud pixels (static seed=42) works well for both Landsat and Sentinel-2 images (Figure 5). This number is enough to represent different cloud types and sizes without slowing down the process too much.
 ![Figure 5](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_sampling.svg?raw=true)
 Figure 5: Sampling number of matching cloud shadows. The optimal threshold is 80,000 for both Landsat and Sentinel-2.
-
 
 ## Dilation Size for Cloud Shadow
 ![Figure 6](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_shadow_dilation.svg?raw=true)
