@@ -12,20 +12,24 @@ Improved the sensitivity and robustness of the cloud shadow matching process by 
 ![Figure 2](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_minimum_similarity.svg?raw=true)
 Figure 2: Minimum similarity of identifying cloud shadow. The optimal threshold is 0.1 for both Landsat and Sentinel-2.
 
+
+
+
+## Connecting Neighboring Clouds
+Enhanced the matching process by connecting nearby cloud pixels that may have been detected as separate clouds, improving continuity.
+
 ![Figure 3](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_dilation_connect_clouds.svg?raw=true)
 Figure 3: Dilation size of collecting clouds for shadow matching. The optimal threshold is 3 for both Landsat and Sentinel-2.
-
-![Figure 4](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_penalty.svg?raw=true)
-Figure 4: Penalty weight for uncertain potential shadow pixels. The optimal threshold is 0.9 for both Landsat and Sentinel-2.
-
-![Figure 5](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_sampling.svg?raw=true)
-Figure 5: Sampling number of matching cloud shadow. The optimal threshold is 80,000 for both Landsat and Sentinel-2.
 
 ## Penalty Weighting for Uncertain Shadows
 Added penalty weights for pixels that are not confidently identified as potential shadow areas, such as water, other cloudy pixels, and those outside the extent of the image.
 
-## Connecting Neighboring Clouds
-Enhanced the matching process by connecting nearby cloud pixels that may have been detected as separate clouds, improving continuity.
+![Figure 4](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_penalty.svg?raw=true)
+Figure 4: Penalty weight for uncertain potential shadow pixels. The optimal threshold is 0.9 for both Landsat and Sentinel-2.
+
+## Downsampling cloud to match shadows
+![Figure 5](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_sampling.svg?raw=true)
+Figure 5: Sampling number of matching cloud shadows. The optimal threshold is 80,000 for both Landsat and Sentinel-2.
 
 ## CSC Topographic Correction
 Integrated topographic correction to adjust cloud shadow detection in areas with varying elevation.
