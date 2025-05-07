@@ -37,3 +37,5 @@ Integrated topographic correction to adjust cloud shadow detection in areas with
 
 ## Other
 TBD
+
+## L8BIOME Shadow Reference Dataset
