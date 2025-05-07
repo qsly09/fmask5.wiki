@@ -6,7 +6,8 @@ Previous versions of the Fmask algorithm identified potential cloud shadow pixel
 ![Figure 1](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_potential_shadow_threshold.svg?raw=true)
 Figure 1: Threshold of identifying potential cloud shadow. The optimal threshold is 0.15 for both Landsat and Sentinel-2.
 
-## Minium similarity
+## Minimum similarity
+The minimum similarity threshold is primarily used to reduce false positives in cloud shadow matching. Previous versions of Fmask used a value of 0.3 [(Zhu and Woodcock, 2012)](https://doi.org/10.1016/j.rse.2011.10.028), but we recalibrated this parameter to 0.1 to minimize omission errors (Figure 2).
 
 ![Figure 2](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_minimum_similarity.svg?raw=true)
 Figure 2: Minimum similarity of identifying cloud shadow. The optimal threshold is 0.1 for both Landsat and Sentinel-2.
