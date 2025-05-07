@@ -16,13 +16,13 @@ Figure 2: Minimum similarity of identifying cloud shadow. The optimal threshold 
 
 
 ## Connecting Neighboring Clouds
-Enhanced the matching process by connecting nearby cloud pixels that may have been detected as separate clouds, improving continuity.
+Enhanced the matching process by connecting nearby cloud pixels that may have been detected as separate clouds, improving continuity (Figure 3).
 
 ![Figure 3](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_dilation_connect_clouds.svg?raw=true)
 Figure 3: Dilation size of collecting clouds for shadow matching. The optimal threshold is 3 for both Landsat and Sentinel-2.
 
 ## Penalty Weighting for Uncertain Shadows
-Added penalty weights for pixels that are not confidently identified as potential shadow areas, such as water, other cloudy pixels, and those outside the extent of the image.
+Penalty weights were added for pixels not confidently identified as potential shadow areas, such as water, other clouds, or pixels outside the image extent, to reduce false matches when shadows fall on these uncertain regions (Figure 4).
 
 ![Figure 4](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_penalty.svg?raw=true)
 Figure 4: Penalty weight for uncertain potential shadow pixels. The optimal threshold is 0.9 for both Landsat and Sentinel-2.
