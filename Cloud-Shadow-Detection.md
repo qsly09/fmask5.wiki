@@ -4,10 +4,12 @@ We reprogrammed the MATLAB cloud shadow matching algorithm in Python for Fmask 5
 Previous versions of the Fmask algorithm identified potential cloud shadow pixels by applying a constant threshold (e.g., 0.02) to the difference between the flood-filled and original images in both the NIR and SWIR bands (Zhu et al, 2015). However, this approach may miss cloud shadows over dark surfaces such as water. To address this limitation, Fmask 5 introduces a relative threshold, calculated as _`(Filled band − Original band) / Filled band`_, with a threshold value of 15% ([Figure 1](#figure1)). This means that a pixel is considered a potential cloud shadow if the original reflectance is at least 15% lower than the flood-filled value, allowing more effective detection over dark backgrounds ([Figure 2](#figure2)).
 
 <a name="figure1"></a>
+
 ![Figure 1](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_potential_shadow_threshold.svg?raw=true)
 Figure 1: Threshold of identifying potential cloud shadow. The optimal threshold is 0.15 for both Landsat and Sentinel-2.
 
 <a name="figure2"></a>
+
 ![Figure 2](https://github.com/qsly09/fmask5/blob/main/figure/figure_example_shadow_ocean.svg?raw=true)
 Figure 2: Subset of Fmask-UPL cloud and cloud shadow mask. Image ID: LC08_L1TP_006051_20170706_20200903_02_T1.
 
@@ -15,6 +17,7 @@ Figure 2: Subset of Fmask-UPL cloud and cloud shadow mask. Image ID: LC08_L1TP_0
 The minimum similarity threshold is primarily used to reduce false positives in cloud shadow matching. Previous versions of Fmask used a value of 0.3 [(Zhu and Woodcock, 2012)](https://doi.org/10.1016/j.rse.2011.10.028), but we recalibrated this parameter to 0.1 to minimize omission errors ([Figure 3](#figure3)). Note: Omission errors of cloud shadows are more serious than commission because cloud shadows typically cover small, localized areas, and their commission has minimal impact on the overall accuracy of cloud and shadow detection for the entire imagery.
 
 <a name="figure3"></a>
+
 ![Figure 3](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_minimum_similarity.svg?raw=true)
 Figure 3: Minimum similarity of identifying cloud shadow. The optimal threshold is 0.1 for both Landsat and Sentinel-2.
 
@@ -23,6 +26,7 @@ Figure 3: Minimum similarity of identifying cloud shadow. The optimal threshold 
 Enhanced the matching process by connecting nearby cloud pixels that may have been detected as separate clouds, improving continuity ([Figure 4](#figure4)).
 
 <a name="figure4"></a>
+
 ![Figure 4](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_dilation_connect_clouds.svg?raw=true)
 Figure 4: Dilation size of collecting clouds for shadow matching. The optimal threshold is 3 for both Landsat and Sentinel-2.
 
@@ -30,6 +34,7 @@ Figure 4: Dilation size of collecting clouds for shadow matching. The optimal th
 Penalty weights were added for pixels not confidently identified as potential shadow areas, such as water, other clouds, or pixels outside the image extent, to reduce false matches when shadows fall on these uncertain regions ([Figure 5](#figure5)).
 
 <a name="figure5"></a>
+
 ![Figure 5](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_penalty.svg?raw=true)
 Figure 5: Penalty weight for uncertain potential shadow pixels. The optimal threshold is 0.9 for both Landsat and Sentinel-2.
 
@@ -39,12 +44,15 @@ To speed up the cloud-shadow matching process, Fmask 5 uses a downsampling metho
 We found that using 80,000 randomly selected cloud pixels (static seed=42) works well for both Landsat and Sentinel-2 images ([Figure 6](#figure6)). This number is enough to represent different cloud types and sizes without slowing down the process too much.
 
 <a name="figure6"></a>
+
 ![Figure 6](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_sampling.svg?raw=true)
 Figure 6: Sampling number of matching cloud shadows. The optimal threshold is 80,000 for both Landsat and Sentinel-2.
 
 ## Dilation Size for Cloud Shadow
 Fmask 5 uses a dilation step to fill gaps or holes in the projected cloud shadow areas, helping not only to ensure that detected shadows match the actual shadow locations more accurately, but also to reduce the omission of shadows, especially in regions with complex terrain or varying sun angles. To minimize omission errors below 25%, Fmask 5 uses five-pixel dilation for cloud shadow at default ([Figure 7](#figure7)).
-<a name="figure7"></a>  
+
+<a name="figure7"></a> 
+ 
 ![Figure 7](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_shadow_dilation.svg?raw=true)
 Figure 7: Dilation size for cloud shadow. Five is chosen to make the omission errors below 25% for both Landsat and Sentinel-2.
 
