@@ -2,14 +2,24 @@ We reprogrammed the MATLAB cloud shadow matching algorithm in Python for Fmask 5
 
 ## Potential Cloud Shadow Layer Identification
 Previous versions of the Fmask algorithm identified potential cloud shadow pixels by applying a constant threshold (e.g., 0.02) to the difference between the flood-filled and original images in both the NIR and SWIR bands (Zhu et al, 2015). However, this approach may miss cloud shadows over dark surfaces such as water. To address this limitation, Fmask 5 introduces a relative threshold, calculated as _`(Filled band − Original band) / Filled band`_, with a threshold value of 15%. This means that a pixel is considered a potential cloud shadow if the original reflectance is at least 15% lower than the flood-filled value, allowing more effective detection over dark backgrounds. The 15% threshold was determined through a sensitivity analysis, as shown in Figure 1.
-### Figure 1a: Potential Shadow Threshold (Including thermal band for Landsat)
-![Figure 1a](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_potential_shadow_threshold_thermal.svg?raw=true)
-### Figure 1b: Potential Shadow Threshold (Excluding thermal band for Sentinel-2)
-![Figure 1b](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_potential_shadow_threshold_nothermal.svg?raw=true)
+
+![Figure 1](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_potential_shadow_threshold.svg?raw=true)
+Figure 1: Threshold of identifying potential cloud shadow. The optimal threshold is 0.15 for both Landsat and Sentinel-2.
 
 ## Parameter Refinements
 Improved the sensitivity and robustness of the cloud shadow matching process by refining key parameters.
 
+![Figure 2](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_minimum_similarity.svg?raw=true)
+Figure 2: Minimum similarity of identifying cloud shadow. The optimal threshold is 0.1 for both Landsat and Sentinel-2.
+
+![Figure 3](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_dilation_connect_clouds.svg?raw=true)
+Figure 3: Dilation size of collecting clouds for shadow matching. The optimal threshold is 3 for both Landsat and Sentinel-2.
+
+![Figure 4](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_penalty.svg?raw=true)
+Figure 4: Penalty weight for uncertain potential shadow pixels. The optimal threshold is 0.9 for both Landsat and Sentinel-2.
+
+![Figure 5](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_sampling.svg?raw=true)
+Figure 5: Sampling number of matching cloud shadow. The optimal threshold is 80,000 for both Landsat and Sentinel-2.
 
 ## Penalty Weighting for Uncertain Shadows
 Added penalty weights for pixels that are not confidently identified as potential shadow areas, such as water, other cloudy pixels, and those outside the extent of the image.
