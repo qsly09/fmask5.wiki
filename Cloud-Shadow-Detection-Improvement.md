@@ -1,5 +1,7 @@
 We reprogrammed the MATLAB cloud shadow matching algorithm in Python for Fmask 5.0.0 and later versions, and made several improvements described below:
 
+## Potential Cloud Shadow Layer Identification
+
 ## Parameter Refinements
 Improved the sensitivity and robustness of the cloud shadow matching process by refining key parameters.
 
