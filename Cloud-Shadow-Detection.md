@@ -38,7 +38,7 @@ Figure 5: Sampling number of matching cloud shadows. The optimal threshold is 80
 Fmask 5 uses a dilation step to fill gaps or holes in the projected cloud shadow areas, helping not only to ensure that detected shadows match the actual shadow locations more accurately, but also to reduce the omission of shadows, especially in regions with complex terrain or varying sun angles. To minimize omission errors below 25%, Fmask 5 uses five-pixel dilation for cloud shadow at default.
 
 ![Figure 6](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_shadow_dilation.svg?raw=true)
-Figure 5: Dilation size for cloud shadow. Five is chosen to make the omission errors below 25% for both Landsat and Sentinel-2.
+Figure 6: Dilation size for cloud shadow. Five is chosen to make the omission errors below 25% for both Landsat and Sentinel-2.
 
 ## Other
 - Integrated CSC Topographic Correction [(Gu, D. et al., 1998)](https://doi.org/10.1016/S0034-4257(97)00177-6) to replace CSC+C [(Qiu, S., et al., 2017)](https://doi.org/10.1016/j.rse.2017.07.002), considering computational efficiency.
