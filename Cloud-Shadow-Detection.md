@@ -30,14 +30,12 @@ Figure 4: Penalty weight for uncertain potential shadow pixels. The optimal thre
 ![Figure 5](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_sampling.svg?raw=true)
 Figure 5: Sampling number of matching cloud shadows. The optimal threshold is 80,000 for both Landsat and Sentinel-2.
 
-## CSC Topographic Correction
-Integrated topographic correction to adjust cloud shadow detection in areas with varying elevation.
 
 ## Dilation Size for Cloud Shadow
 ![Figure 6](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_shadow_dilation.svg?raw=true)
 
 ## Other
-TBD
+- CSC Topographic Correction [(Gu, D. et al., 1998)](https://doi.org/10.1016/S0034-4257(97)00177-6) was integrated to replace CSC+C [(Qiu, S., et al., 2017)](https://doi.org/10.1016/j.rse.2017.07.002), considering computational efficiency.
 
 ## L8BIOME Shadow Reference Dataset
 TBD
