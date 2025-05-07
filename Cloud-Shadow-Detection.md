@@ -35,7 +35,9 @@ Figure 5: Sampling number of matching cloud shadows. The optimal threshold is 80
 ![Figure 6](https://github.com/qsly09/fmask5/blob/main/figure/figure_test_shadow_dilation.svg?raw=true)
 
 ## Other
-- CSC Topographic Correction [(Gu, D. et al., 1998)](https://doi.org/10.1016/S0034-4257(97)00177-6) was integrated to replace CSC+C [(Qiu, S., et al., 2017)](https://doi.org/10.1016/j.rse.2017.07.002), considering computational efficiency.
+- Integrated CSC Topographic Correction [(Gu, D. et al., 1998)](https://doi.org/10.1016/S0034-4257(97)00177-6) to replace CSC+C [(Qiu, S., et al., 2017)](https://doi.org/10.1016/j.rse.2017.07.002), considering computational efficiency.
+- Revised double projection processing flow, but the logistics are the same as [(Qiu, S., et al., 2017)](https://doi.org/10.1016/j.rse.2017.07.002).
+- Made minor adjustments to satisfy the Python language
 
 ## L8BIOME Shadow Reference Dataset
 TBD
